@@ -1,6 +1,6 @@
 # k-office-page
 
-K1395 · 分页规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1395 · 分页规则 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 办公文档分页排版规则器，支持段落孤行/寡行（widow/orphan）保护：当本页剩余行不足最小保留行时整段推至下一页。
 
@@ -11,7 +11,7 @@ K1395 · 分页规则 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import office_page;`：
 
 ```sh
-k add kense-labs/k-office-page --version "^0.1.0"
+k add kense-labs/k-office-page --version "^0.1.1"
 k lock
 k audit
 ```
