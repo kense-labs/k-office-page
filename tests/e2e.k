@@ -12,5 +12,10 @@ fn main() {
 
     let split = office_page::paginate(10, 7, 5, 2);
     assert(split.ok && !split.pushed_next && split.pages_added == 1 && split.end_used_lines == 2);
+    assert(office_page::page_diagnostic(0) == "ok");
+    assert(office_page::page_diagnostic(1) == "invalid_pagination_metrics");
+    assert(office_page::page_diagnostic(99) == "unknown_error");
+    let cov_fit = office_page::paginate(10, 2, 4, 2);
+    assert(cov_fit.ok && !cov_fit.pushed_next && cov_fit.pages_added == 0 && cov_fit.end_used_lines == 6);
     print("E2E OK");
 }
