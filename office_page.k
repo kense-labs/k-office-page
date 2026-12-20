@@ -1,7 +1,7 @@
 namespace office_page;
 
 import std;
-import .internal.core;
+import .internal.office_page_core;
 
 struct PageBreak {
     ok:             bool = false,
@@ -26,12 +26,12 @@ fn paginate(page_lines: i64, cur_used: i64, para_lines: i64, widow_min: i64) -> 
         return PageBreak { ok: true, rc: 0, pushed_next: false, pages_added: 0, end_used_lines: cur_used + para_lines };
     }
     if rem < widow_min && cur_used > 0 {
-        let extra = core::ceil_div(para_lines, page_lines);
+        let extra = office_page_core::ceil_div(para_lines, page_lines);
         let tail = para_lines % page_lines;
         return PageBreak { ok: true, rc: 0, pushed_next: true, pages_added: extra, end_used_lines: if tail == 0 { page_lines } else { tail } };
     }
     let spill = para_lines - rem;
-    let extra = core::ceil_div(spill, page_lines);
+    let extra = office_page_core::ceil_div(spill, page_lines);
     let tail = spill % page_lines;
     return PageBreak { ok: true, rc: 0, pushed_next: false, pages_added: extra, end_used_lines: if tail == 0 { page_lines } else { tail } };
 }
