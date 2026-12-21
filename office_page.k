@@ -11,13 +11,13 @@ struct PageBreak {
     end_used_lines: i64  = 0,
 }
 
-fn page_diagnostic(rc: i64) -> const u8[:] {
+inline fn page_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "invalid_pagination_metrics"; }
     return "unknown_error";
 }
 
-fn paginate(page_lines: i64, cur_used: i64, para_lines: i64, widow_min: i64) -> PageBreak {
+inline fn paginate(page_lines: i64, cur_used: i64, para_lines: i64, widow_min: i64) -> PageBreak {
     if page_lines <= 0 || cur_used < 0 || cur_used > page_lines || para_lines <= 0 || widow_min < 1 || widow_min > page_lines {
         return PageBreak { ok: false, rc: 1, .. };
     }
